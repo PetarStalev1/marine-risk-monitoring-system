@@ -1,0 +1,89 @@
+﻿@{
+    ViewData["Title"] = "Статистика";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-header">
+    <h1><i class="bi bi-bar-chart me-2" style="color:#4fc3f7"></i>Статистика</h1>
+    <p>Текущо състояние на всички морски зони</p>
+</div>
+
+<div class="row g-3 mb-4" id="count-cards">
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm text-center p-3">
+            <div class="fs-1 fw-bold" id="cnt-low" style="color:#2ecc71">—</div>
+            <div class="text-muted" style="font-size:13px;">Нисък риск</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm text-center p-3">
+            <div class="fs-1 fw-bold" id="cnt-moderate" style="color:#f39c12">—</div>
+            <div class="text-muted" style="font-size:13px;">Умерен риск</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm text-center p-3">
+            <div class="fs-1 fw-bold" id="cnt-high" style="color:#e67e22">—</div>
+            <div class="text-muted" style="font-size:13px;">Висок риск</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm text-center p-3">
+            <div class="fs-1 fw-bold" id="cnt-critical" style="color:#e74c3c">—</div>
+            <div class="text-muted" style="font-size:13px;">Критичен риск</div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white border-0 pt-3 pb-0">
+        <h6 class="fw-600 mb-0"><i class="bi bi-table me-2"></i>Детайли по зони</h6>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0" id="zones-table">
+            <thead class="table-light">
+                <tr>
+                    <th class="ps-4">Зона</th>
+                    <th>Риск</th>
+                    <th>Вятър (kn)</th>
+                    <th>Вълни (m)</th>
+                    <th>Видимост (km)</th>
+                </tr>
+            </thead>
+            <tbody id="zones-tbody">
+                <tr><td colspan="5" class="text-center text-muted py-4">Зареждане...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    async function loadStats() {
+        const res = await fetch('/api/statistics/summary');
+        const data = await res.json();
+
+        document.getElementById('cnt-low').textContent      = data.counts.low;
+        document.getElementById('cnt-moderate').textContent = data.counts.moderate;
+        document.getElementById('cnt-high').textContent     = data.counts.high;
+        document.getElementById('cnt-critical').textContent = data.counts.critical;
+
+        const tbody = document.getElementById('zones-tbody');
+        tbody.innerHTML = data.zones.map(z => `
+            <tr>
+                <td class="ps-4 fw-500">${z.name}</td>
+                <td>
+                    <span style="background:${z.riskColor}; color:white; padding:3px 10px;
+                                 border-radius:999px; font-size:12px; font-weight:600;">
+                        ${z.riskLabel}
+                    </span>
+                </td>
+                <td>${z.wind.toFixed(1)}</td>
+                <td>${z.wave.toFixed(1)}</td>
+                <td>${z.visibility.toFixed(1)}</td>
+            </tr>
+        `).join('');
+    }
+
+    loadStats();
+    setInterval(loadStats, 30000);
+</script>

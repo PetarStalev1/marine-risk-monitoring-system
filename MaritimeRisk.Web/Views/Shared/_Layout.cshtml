@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Maritime Risk</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        body {
+            background: #f0f4f8;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .navbar {
+            background: #0d1b2a !important;
+            border-bottom: 2px solid #1e3a5f;
+            padding: 12px 24px;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-weight: 700;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .navbar-brand .anchor-icon {
+                font-size: 22px;
+                color: #4fc3f7;
+            }
+
+        .nav-link {
+            color: #b0bec5 !important;
+            font-size: 14px;
+            padding: 6px 14px !important;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+            .nav-link:hover, .nav-link.active {
+                color: white !important;
+                background: #1e3a5f;
+            }
+
+            .nav-link i {
+                margin-right: 6px;
+            }
+
+        .main-content {
+            padding: 24px;
+        }
+
+        footer {
+            background: #0d1b2a;
+            color: #607d8b;
+            text-align: center;
+            padding: 14px;
+            font-size: 13px;
+            margin-top: auto;
+        }
+
+        .page-header {
+            margin-bottom: 20px;
+        }
+
+            .page-header h1 {
+                font-size: 22px;
+                font-weight: 600;
+                color: #0d1b2a;
+                margin: 0;
+            }
+
+            .page-header p {
+                color: #607d8b;
+                font-size: 14px;
+                margin: 4px 0 0 0;
+            }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-water anchor-icon"></i>
+                Maritime Risk
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")"
+                           asp-controller="Home" asp-action="Index">
+                            <i class="bi bi-house"></i> Начало
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Zones" ? "active" : "")"
+                           asp-controller="Zones" asp-action="Index">
+                            <i class="bi bi-map"></i> Карта
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Statistics" ? "active" : "")"
+                           asp-controller="Statistics" asp-action="Index">
+                            <i class="bi bi-bar-chart"></i> Статистика
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content flex-grow-1">
+        @RenderBody()
+    </main>
+
+    <footer>
+        <i class="bi bi-shield-check"></i>
+        Maritime Risk Assessment System &copy; @DateTime.Now.Year
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
